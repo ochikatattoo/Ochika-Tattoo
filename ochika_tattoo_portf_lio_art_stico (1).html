@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ochika Tattoo — Arte na Pele</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0a0c',
+            charcoal: '#121013',
+            surface: '#171316',
+            wine: {
+              DEFAULT: '#8a2c44',
+              light: '#a83c57',
+              dark: '#5e1c2d',
+              muted: 'rgba(138, 44, 68, 0.16)',
+            },
+            alabaster: '#f2ecee',
+            ash: '#a3989c',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base styling & subtle artistic grain overlay */
+    body {
+      background-color: #0a0a0c;
+      color: #f2ecee;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle film grain texture for editorial look */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: radial-gradient(#f2ecee 0.55px, transparent 0.55px);
+      background-size: 4px 4px;
+    }
+
+    /* Delicate wine-rose radial ambient glows */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(138, 44, 68, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 82% 70%, rgba(168, 60, 87, 0.15) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(10, 10, 12, 0.65) 0%, #0a0a0c 100%);
+    }
+
+    /* Thin hairline borders */
+    .border-hairline {
+      border-color: rgba(242, 236, 238, 0.11);
+    }
+
+    .border-wine-subtle {
+      border-color: rgba(168, 60, 87, 0.35);
+    }
+
+    /* Smooth card hover zoom */
+    .tattoo-card .card-art {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+    .tattoo-card:hover .card-art {
+      transform: scale(1.045);
+    }
+    .tattoo-card .card-overlay {
+      transition: opacity 0.4s ease;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d2129;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8a2c44;
+    }
+
+    /* Fade in animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-wine selection:text-alabaster">
+
+  <!-- Subtle Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Toast / Message Box (No alert()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-xs rounded-xl border border-wine-subtle bg-charcoal/95 px-5 py-3.5 text-sm text-alabaster shadow-2xl backdrop-blur-md">
+    <p id="toast-text"></p>
+  </div>
+
+  <!-- ==================== 1. NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 border-b border-hairline bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <!-- Brand Logo -->
+      <a href="#inicio" class="group flex items-center gap-3">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-wine-subtle bg-wine-muted text-xs font-serif font-semibold tracking-widest text-alabaster transition group-hover:border-wine-light">
+          OT
+        </span>
+        <span class="font-serif text-xl font-semibold tracking-[0.18em] text-alabaster sm:text-2xl">
+          OCHIKA <span class="text-wine-light font-normal italic tracking-[0.06em]">Tattoo</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-8 text-xs uppercase tracking-[0.18em] text-ash md:flex">
+        <a href="#portfolio" class="transition hover:text-alabaster">Portfólio</a>
+        <a href="#treinos" class="transition hover:text-alabaster">Treinos</a>
+        <a href="#sobre" class="transition hover:text-alabaster">Sobre</a>
+        <a href="#cuidados" class="transition hover:text-alabaster">Cuidados</a>
+        <a href="#contato" class="transition hover:text-alabaster">Contato</a>
+        <a href="#contato" class="rounded-full border border-wine-subtle bg-wine/85 px-5 py-2.5 text-[11px] font-medium tracking-[0.16em] text-alabaster transition hover:bg-wine-light hover:shadow-[0_0_20px_rgba(168,60,87,0.35)]">
+          Agendar
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="menu-toggle" aria-label="Abrir menu" class="rounded-lg border border-hairline p-2 text-alabaster md:hidden">
+        <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-hairline bg-charcoal px-6 py-5 md:hidden">
+      <div class="flex flex-col gap-4 text-xs uppercase tracking-[0.18em] text-ash">
+        <a href="#portfolio" class="mobile-link py-1 transition hover:text-alabaster">Portfólio</a>
+        <a href="#treinos" class="mobile-link py-1 transition hover:text-alabaster">Treinos & Estudos</a>
+        <a href="#sobre" class="mobile-link py-1 transition hover:text-alabaster">Sobre</a>
+        <a href="#cuidados" class="mobile-link py-1 transition hover:text-alabaster">Cuidados</a>
+        <a href="#contato" class="mobile-link py-1 transition hover:text-alabaster">Contato</a>
+        <a href="#contato" class="mobile-link mt-2 inline-flex justify-center rounded-full bg-wine px-5 py-3 text-center text-[11px] font-medium tracking-[0.16em] text-alabaster transition hover:bg-wine-light">
+          Agendar Horário
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="inicio" class="relative overflow-hidden border-b border-hairline py-24 sm:py-32 lg:py-40">
+      <!-- Ambient Background -->
+      <div class="hero-glow absolute inset-0" aria-hidden="true"></div>
+
+      <!-- Subtle decorative fine-line SVG motif -->
+      <svg class="pointer-events-none absolute -right-24 top-1/2 h-[480px] w-[480px] -translate-y-1/2 opacity-[0.07] text-alabaster" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="0.9">
+        <circle cx="200" cy="200" r="160" />
+        <circle cx="200" cy="200" r="120" stroke-dasharray="4 6" />
+        <path d="M200 20 L200 380 M20 200 L380 200" stroke-opacity="0.5" />
+        <path d="M200 60 C240 130, 270 160, 340 200 C270 240, 240 270, 200 340 C160 270, 130 240, 60 200 C130 160, 160 130, 200 60 Z" />
+      </svg>
+
+      <div class="relative z-10 mx-auto max-w-5xl px-5 text-center sm:px-8 animate-fade-up">
+        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-wine-subtle bg-wine-muted px-4 py-1.5 text-[11px] uppercase tracking-[0.24em] text-alabaster/90">
+          <span class="h-1.5 w-1.5 rounded-full bg-wine-light"></span>
+          Estúdio Autoral • Aberta a todos os estilos e ideias
+        </p>
+
+        <h1 class="font-serif text-5xl font-medium leading-[1.08] tracking-wide text-alabaster sm:text-7xl lg:text-8xl">
+          Ochika <span class="italic font-normal text-wine-light">Tattoo</span>
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-xl text-sm font-light leading-relaxed text-ash sm:text-base sm:leading-loose">
+          Cada pele carrega uma história única. Estou aberta a todos os estilos e ideias — traga sua referência, seu significado ou sua criação e vamos transformar isso em arte.
+        </p>
+
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="#portfolio" class="w-full rounded-full border border-hairline bg-alabaster px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-obsidian transition hover:bg-white sm:w-auto">
+            Ver Portfólio
+          </a>
+          <a
+            href="https://wa.me/5513999999999?text=Ol%C3%A1%2C%20Ochika%20Tattoo!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento%20para%20uma%20tatuagem."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-wine-subtle bg-wine px-8 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-alabaster transition hover:bg-wine-light hover:shadow-[0_0_26px_rgba(168,60,87,0.4)] sm:w-auto"
+          >
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.98L0 24l6.22-1.63a11.9 11.9 0 005.84 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.69.97.99-3.6-.23-.37a9.85 9.85 0 01-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.85-9.94 9.85zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            Agendar no WhatsApp
+          </a>
+        </div>
+
+        <!-- Quick Aesthetic Highlights -->
+        <div class="mx-auto mt-16 grid max-w-2xl grid-cols-3 divide-x divide-white/10 border-t border-hairline pt-8 text-center">
+          <div>
+            <p class="font-serif text-2xl text-alabaster sm:text-3xl">Livre</p>
+            <p class="mt-1 text-[10px] uppercase tracking-[0.2em] text-ash">Todos os Estilos</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-alabaster sm:text-3xl">100%</p>
+            <p class="mt-1 text-[10px] uppercase tracking-[0.2em] text-ash">Biossegurança</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl text-alabaster sm:text-3xl">Sob Medida</p>
+            <p class="mt-1 text-[10px] uppercase tracking-[0.2em] text-ash">A Sua Ideia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PORTFOLIO GALLERY ==================== -->
+    <section id="portfolio" class="border-b border-hairline py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <!-- Section Heading (Sem filtros ou rótulos rígidos de estilo) -->
+        <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-wine-light">Galeria Selecionada</p>
+            <h2 class="mt-2 font-serif text-4xl font-medium text-alabaster sm:text-5xl">
+              Trabalhos <span class="italic font-normal text-ash">Realizados</span>
+            </h2>
+          </div>
+          <p class="max-w-sm text-xs leading-relaxed text-ash sm:text-right sm:text-sm">
+            Um espaço vivo em construção — cada nova tatuagem e referência do público é bem-vinda.
+          </p>
+        </div>
+
+        <!-- Clean Unlabelled Gallery Grid -->
+        <div id="gallery-grid" class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Cards are dynamically rendered via JavaScript for clean lightbox integration -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.5. PRACTICE & STUDIES SECTION ==================== -->
+    <section id="treinos" class="border-b border-hairline bg-obsidian/70 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-wine-light">Bastidores & Evolução</p>
+            <h2 class="mt-2 font-serif text-4xl font-medium text-alabaster sm:text-5xl">
+              Treinos & <span class="italic font-normal text-ash">Estudos</span>
+            </h2>
+          </div>
+          <p class="max-w-sm text-xs leading-relaxed text-ash sm:text-right sm:text-sm">
+            Cada projeto começa no estudo em pele artificial: testes de traço, escrita, sombra e composição antes de ir para a pele.
+          </p>
+        </div>
+
+        <!-- Practice Grid rendered dynamically -->
+        <div id="practice-grid" class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT / ARTIST SECTION ==================== -->
+    <section id="sobre" class="border-b border-hairline bg-charcoal/50 py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+        <!-- Editorial Artist Portrait Frame -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl border border-hairline bg-surface p-3 shadow-2xl">
+            <div class="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-xl border border-wine-subtle/40 bg-gradient-to-br from-[#1f1318] via-obsidian to-[#140e11]">
+              <img
+                src="5956.jpg"
+                alt="Ochika Tattoo em estúdio"
+                class="h-full w-full object-cover object-top opacity-95 transition duration-500 hover:scale-[1.02] hover:opacity-100"
+                onerror="this.src='https://placehold.co/800x1000/171316/f2ecee?text=Ochika+Tattoo'"
+              />
+
+              <!-- Subtle top/bottom editorial overlay -->
+              <div class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-obsidian/80 to-transparent p-5 text-[10px] uppercase tracking-[0.25em] text-alabaster/80">
+                <span>Ochika Studio</span>
+                <span>Est. 2026</span>
+              </div>
+
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian/90 via-obsidian/50 to-transparent p-5 text-center">
+                <p class="font-serif text-xl italic text-alabaster">Ochika Tattoo em estúdio</p>
+                <div class="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-[10px] uppercase tracking-[0.2em] text-ash">
+                  <span>Arte Livre</span>
+                  <span>Atendimento Privado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Copy -->
+        <div class="lg:col-span-7">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-wine-light">Sobre o Estúdio</p>
+          <h2 class="mt-3 font-serif text-4xl font-medium leading-tight text-alabaster sm:text-5xl">
+            Sensibilidade artística em cada <span class="italic font-normal text-wine-light">detalhe</span>
+          </h2>
+          <p class="mt-6 text-sm leading-relaxed text-ash sm:text-base sm:leading-loose">
+            No <strong class="font-medium text-alabaster">Ochika Tattoo</strong>, acreditamos que uma tatuagem vai muito além da tinta: ela é uma expressão livre feita para durar a vida inteira. Sem rótulos fechados — estou em constante evolução e aberta a todos os estilos, ideias e referências que você quiser eternizar na pele.
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-ash sm:text-base sm:leading-loose">
+            Trabalhamos em ambiente acolhedor e reservado, ouvindo cada projeto com atenção e carinho, seguindo rigorosamente todos os padrões de esterilização e materiais descartáveis de alta qualidade.
+          </p>
+
+          <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div class="rounded-xl border border-hairline bg-obsidian/70 p-5">
+              <h3 class="font-serif text-xl text-alabaster">Sem Rótulos</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-ash">
+                Você pode trazer qualquer estilo, referência, escrita, símbolo ou arte personalizada — construímos o projeto juntos.
+              </p>
+            </div>
+            <div class="rounded-xl border border-hairline bg-obsidian/70 p-5">
+              <h3 class="font-serif text-xl text-alabaster">Higiene & Conforto</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-ash">
+                Materiais 100% descartáveis, pigmentos selecionados e acompanhamento atento durante toda a cicatrização.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROCESS & CARE ==================== -->
+    <section id="cuidados" class="border-b border-hairline py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="text-center">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-wine-light">Experiência Ochika</p>
+          <h2 class="mt-2 font-serif text-4xl font-medium text-alabaster sm:text-5xl">
+            Como funciona & <span class="italic font-normal text-ash">Cuidados</span>
+          </h2>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Step 1 -->
+          <div class="group rounded-2xl border border-hairline bg-charcoal p-8 transition hover:border-wine-subtle">
+            <span class="font-serif text-4xl italic text-wine-light/80">01</span>
+            <h3 class="mt-5 font-serif text-2xl text-alabaster">Ideia & Orçamento</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">
+              Envie sua referência, o local do corpo e o tamanho aproximado pelo WhatsApp. Conversamos sobre o estilo ideal para você e passamos o valor exato.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="group rounded-2xl border border-hairline bg-charcoal p-8 transition hover:border-wine-subtle">
+            <span class="font-serif text-4xl italic text-wine-light/80">02</span>
+            <h3 class="mt-5 font-serif text-2xl text-alabaster">Arte Exclusiva</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">
+              Após o agendamento, elaboramos a arte com atenção aos traços e proporções do seu corpo. No dia da sessão, validamos cada detalhe juntos.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="group rounded-2xl border border-hairline bg-charcoal p-8 transition hover:border-wine-subtle">
+            <span class="font-serif text-4xl italic text-wine-light/80">03</span>
+            <h3 class="mt-5 font-serif text-2xl text-alabaster">Sessão & Cuidados</h3>
+            <p class="mt-3 text-sm leading-relaxed text-ash">
+              Após a sessão, você recebe o guia completo de pós-tattoo: limpeza suave, hidratação correta e proteção solar para manter o traço impecável.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & WHATSAPP BUILDER ==================== -->
+    <section id="contato" class="relative overflow-hidden py-20 sm:py-28">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(138,44,68,0.16),transparent_65%)]" aria-hidden="true"></div>
+
+      <div class="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
+        <div class="rounded-3xl border border-wine-subtle/45 bg-charcoal/90 p-7 shadow-2xl backdrop-blur-md sm:p-12">
+          <div class="text-center">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-wine-light">Orçamento Rápido</p>
+            <h2 class="mt-2 font-serif text-4xl font-medium text-alabaster sm:text-5xl">
+              Pronto para sua próxima <span class="italic font-normal text-wine-light">tattoo?</span>
+            </h2>
+            <p class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ash">
+              Monte sua solicitação abaixo e envie diretamente para o nosso WhatsApp Business com a mensagem já organizada.
+            </p>
+          </div>
+
+          <form id="whatsapp-form" class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="client-name" class="mb-2 block text-[11px] uppercase tracking-[0.18em] text-ash">Seu Nome</label>
+              <input
+                id="client-name"
+                type="text"
+                placeholder="Ex.: Mariana"
+                class="w-full rounded-xl border border-hairline bg-obsidian px-4 py-3 text-sm text-alabaster placeholder-ash/50 outline-none transition focus:border-wine-light"
+              />
+            </div>
+
+            <div>
+              <label for="tattoo-reference" class="mb-2 block text-[11px] uppercase tracking-[0.18em] text-ash">Ideia ou Referência</label>
+              <input
+                id="tattoo-reference"
+                type="text"
+                placeholder="Ex.: Escrita, símbolo, desenho, foto..."
+                class="w-full rounded-xl border border-hairline bg-obsidian px-4 py-3 text-sm text-alabaster placeholder-ash/50 outline-none transition focus:border-wine-light"
+              />
+            </div>
+
+            <div>
+              <label for="tattoo-placement" class="mb-2 block text-[11px] uppercase tracking-[0.18em] text-ash">Local do Corpo</label>
+              <input
+                id="tattoo-placement"
+                type="text"
+                placeholder="Ex.: Antebraço, panturrilha, costela..."
+                class="w-full rounded-xl border border-hairline bg-obsidian px-4 py-3 text-sm text-alabaster placeholder-ash/50 outline-none transition focus:border-wine-light"
+              />
+            </div>
+
+            <div>
+              <label for="tattoo-size" class="mb-2 block text-[11px] uppercase tracking-[0.18em] text-ash">Tamanho Aproximado</label>
+              <input
+                id="tattoo-size"
+                type="text"
+                placeholder="Ex.: 10 cm, 15 cm..."
+                class="w-full rounded-xl border border-hairline bg-obsidian px-4 py-3 text-sm text-alabaster placeholder-ash/50 outline-none transition focus:border-wine-light"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="tattoo-idea" class="mb-2 block text-[11px] uppercase tracking-[0.18em] text-ash">Descreva sua ideia</label>
+              <textarea
+                id="tattoo-idea"
+                rows="3"
+                placeholder="Conte um pouco sobre o desenho, nome, data ou símbolo que deseja tatuar..."
+                class="w-full rounded-xl border border-hairline bg-obsidian px-4 py-3 text-sm text-alabaster placeholder-ash/50 outline-none transition focus:border-wine-light"
+              ></textarea>
+            </div>
+
+            <div class="sm:col-span-2 flex flex-col items-center gap-4 pt-2">
+              <button
+                type="submit"
+                class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-wine px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-alabaster transition hover:bg-wine-light hover:shadow-[0_0_28px_rgba(168,60,87,0.45)] sm:w-auto sm:min-w-[280px]"
+              >
+                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.6 5.98L0 24l6.22-1.63a11.9 11.9 0 005.84 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.43zM12.07 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.69.97.99-3.6-.23-.37a9.85 9.85 0 01-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.45-4.44 9.85-9.94 9.85z"/>
+                </svg>
+                Enviar no WhatsApp
+              </button>
+              <p class="text-[11px] text-ash/80">
+                *Substitua o número de telefone no código pelo seu WhatsApp Business oficial.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="border-t border-hairline bg-obsidian py-12">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 text-center sm:flex-row sm:px-8 sm:text-left">
+      <div>
+        <p class="font-serif text-xl tracking-[0.16em] text-alabaster">
+          OCHIKA <span class="italic font-normal text-wine-light">Tattoo</span>
+        </p>
+        <p class="mt-1 text-xs text-ash">© 2026 Ochika Tattoo. Todos os direitos reservados.</p>
+      </div>
+
+      <div class="flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-ash">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="transition hover:text-wine-light">Instagram</a>
+        <a href="https://wa.me/5513999999999" target="_blank" rel="noopener noreferrer" class="transition hover:text-wine-light">WhatsApp</a>
+        <a href="#inicio" class="transition hover:text-alabaster">Topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 p-4 backdrop-blur-md">
+    <div class="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-wine-subtle/40 bg-charcoal shadow-2xl">
+      <button id="lightbox-close" aria-label="Fechar visualização" class="absolute right-4 top-4 z-10 rounded-full border border-hairline bg-obsidian/80 p-2 text-alabaster transition hover:border-wine-light hover:text-wine-light">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Art Preview Container -->
+        <div id="lightbox-visual" class="flex min-h-[280px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#1d1216] via-obsidian to-[#140e11] p-4 sm:p-6">
+          <!-- Injected photo / artwork -->
+        </div>
+
+        <!-- Details -->
+        <div class="flex flex-col justify-between p-7 sm:p-8">
+          <div>
+            <h3 id="lightbox-title" class="font-serif text-3xl text-alabaster"></h3>
+            <p id="lightbox-desc" class="mt-3 text-sm leading-relaxed text-ash"></p>
+            <div class="mt-6 space-y-2 border-t border-hairline pt-4 text-xs text-ash">
+              <p><strong class="font-medium text-alabaster">Local:</strong> <span id="lightbox-place"></span></p>
+            </div>
+          </div>
+
+          <a id="lightbox-cta" href="#" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex w-full items-center justify-center rounded-full bg-wine px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-alabaster transition hover:bg-wine-light">
+            Conversar sobre essa ideia
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Substitua pelo seu número real do WhatsApp Business (somente dígitos, com DDI 55 e DDD)
+    const WHATSAPP_NUMBER = '5513999999999';
+
+    // Galeria de Trabalhos Realizados (sem rótulos rígidos de estilo)
+    const portfolioItems = [
+      {
+        id: 1,
+        title: 'Emily — 17/10/2008',
+        placement: 'Antebraço',
+        description: 'Homenagem delicada com flor, ramos, escrita suave e detalhe em cor suave.',
+        image: '8823.webp',
+        objectPosition: 'object-[12%_55%]'
+      },
+      {
+        id: 2,
+        title: 'Nossa Senhora & Terço',
+        placement: 'Panturrilha',
+        description: 'Composição religiosa com terço envolvendo toda a arte e traços marcantes.',
+        image: '8823.webp',
+        objectPosition: 'object-[88%_50%]'
+      }
+    ];
+
+    // Galeria de Treinos & Estudos em Pele Sintética
+    const practiceItems = [
+      {
+        id: 101,
+        title: 'Mario Bros',
+        placement: 'Pele sintética (estudo)',
+        description: 'Estudo de sombreamento em pele sintética focado em contraste preto e branco, profundidade e acabamento circular.',
+        image: '7b744aaa-1f7c-461f-afd8-109c29ae961e-1_all_221.jpg',
+        objectPosition: 'object-center'
+      },
+      {
+        id: 102,
+        title: 'Tudo passa / Intensa / Amor fati / Família',
+        placement: 'Pele sintética (estudo)',
+        description: 'Estudo de escrita e traços finos em pele sintética combinando lettering, borboleta, caveira e adaga.',
+        image: '7b744aaa-1f7c-461f-afd8-109c29ae961e-1_all_200.jpg',
+        objectPosition: 'object-center'
+      },
+      {
+        id: 103,
+        title: 'Emily — 17/10/2008',
+        placement: 'Pele sintética (estudo preparatório)',
+        description: 'Estudo preparatório em pele sintética ajustando a fluidez da escrita, proporção da flor e traços da personagem.',
+        image: '669.jpg',
+        objectPosition: 'object-center'
+      }
+    ];
+
+    const galleryGrid = document.getElementById('gallery-grid');
+    const practiceGrid = document.getElementById('practice-grid');
+
+    // Função auxiliar para gerar o HTML de cada cartão com imagem real
+    function createCardHTML(item) {
+      const posClass = item.objectPosition || 'object-center';
+      return `
+        <article
+          class="tattoo-card group relative cursor-pointer overflow-hidden rounded-2xl border border-hairline bg-charcoal transition hover:border-wine-subtle"
+          data-id="${item.id}"
+        >
+          <div class="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-gradient-to-br from-[#1b1216] via-obsidian to-[#130f12]">
+            <img
+              src="${item.image}"
+              alt="${item.title}"
+              class="card-art h-full w-full object-cover ${posClass}"
+              onerror="this.src='https://placehold.co/800x1000/171316/a83c57?text=Ochika+Tattoo'"
+            />
+
+            <!-- Hover Overlay -->
+            <div class="card-overlay absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent p-6 opacity-90 sm:opacity-0 sm:group-hover:opacity-100">
+              <h3 class="font-serif text-2xl text-alabaster">${item.title}</h3>
+              <p class="mt-1 text-xs text-ash line-clamp-2">${item.description}</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-wine-light">
+                Ver detalhes →
+              </span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Renderizar cartões da galeria principal e da galeria de treinos
+    function renderGallery() {
+      galleryGrid.innerHTML = portfolioItems.map(createCardHTML).join('');
+      practiceGrid.innerHTML = practiceItems.map(createCardHTML).join('');
+
+      // Adicionar evento de clique para abrir o Lightbox em ambos os blocos
+      document.querySelectorAll('.tattoo-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const itemId = Number(card.getAttribute('data-id'));
+          openLightbox(itemId);
+        });
+      });
+    }
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(id) {
+      const allItems = [...portfolioItems, ...practiceItems];
+      const item = allItems.find((i) => i.id === id);
+      if (!item) return;
+
+      document.getElementById('lightbox-visual').innerHTML = `
+        <img
+          src="${item.image}"
+          alt="${item.title}"
+          class="max-h-[70vh] w-full rounded-xl object-contain"
+          onerror="this.src='https://placehold.co/800x1000/171316/a83c57?text=Ochika+Tattoo'"
+        />
+      `;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-desc').textContent = item.description;
+      document.getElementById('lightbox-place').textContent = item.placement;
+
+      const msg = encodeURIComponent(`Olá, Ochika Tattoo! Vi "${item.title}" no seu portfólio e gostaria de conversar sobre uma ideia.`);
+      document.getElementById('lightbox-cta').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Menu Mobile
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    // Toast notification helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // Construtor interativo de mensagem para WhatsApp
+    document.getElementById('whatsapp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim() || 'Visitante';
+      const reference = document.getElementById('tattoo-reference').value.trim() || 'A combinar';
+      const placement = document.getElementById('tattoo-placement').value.trim() || 'A definir';
+      const size = document.getElementById('tattoo-size').value.trim() || 'A definir';
+      const idea = document.getElementById('tattoo-idea').value.trim() || 'Quero conversar sobre uma ideia personalizada.';
+
+      const message =
+        `Olá, Ochika Tattoo! ✨\n\n` +
+        `*Nome:* ${name}\n` +
+        `*Ideia / Referência:* ${reference}\n` +
+        `*Local do corpo:* ${placement}\n` +
+        `*Tamanho aprox.:* ${size}\n` +
+        `*Detalhes:* ${idea}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      showToast('Redirecionando para o WhatsApp Business...');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Inicializa a galeria
+    renderGallery();
+  </script>
+</body>
+</html>
